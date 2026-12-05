@@ -1,10 +1,12 @@
 import express from "express";
+import cookieParser from "cookie-parser";
 import cardsRouter from "./routes/cards.routes.ts";
 import { authRouter } from "./routes/auth.routes.ts";
 
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.use("/auth", authRouter);
 app.use("/cards", cardsRouter);
