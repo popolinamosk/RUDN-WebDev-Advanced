@@ -1,10 +1,12 @@
 import express from "express";
 import cardsRouter from "./routes/cards.routes.ts";
+import { authRouter } from "./routes/auth.routes.ts";
 
 const app = express();
 
 app.use(express.json());
 
+app.use("/auth", authRouter);
 app.use("/cards", cardsRouter);
 
 app.use((req, res) => {
