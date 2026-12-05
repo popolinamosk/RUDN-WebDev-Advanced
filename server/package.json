@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-  "dev": "node --env-file=.env --watch index.ts",
+    "dev": "node --env-file=.env --watch index.ts",
     "db:reset": "psql -U postgres -d kanban -f db/schema.sql && psql -U postgres -d kanban -f db/seed.sql"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^4.18.2",
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/express": "^4.17.21",
     "@types/node": "^20.10.0",
     "@types/pg": "^8.23.1",
