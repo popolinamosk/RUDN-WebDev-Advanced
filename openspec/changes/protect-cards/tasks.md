@@ -1,8 +1,8 @@
 # Tasks: protect-cards
 
-- [ ] Создать `server/types/express.d.ts` с `import type { Role } from "./user.ts"` и `declare global { namespace Express { interface Request { user?: { id: number; role: Role } } } }`.
-- [ ] Создать `server/middleware/requireAuth.ts` — чтение cookie `token`, вызов `readToken` из `token.ts` в `try/catch`, 401 при ошибке, заполнение `req.user`.
-- [ ] Создать `currentUser(req)` в том же файле `middleware/requireAuth.ts` — бросает ошибку, если `req.user` отсутствует.
+- [x] Создать `server/types/express.d.ts` с `import type { Role } from "./user.ts"` и `declare global { namespace Express { interface Request { user?: { id: number; role: Role } } } }`.
+- [x] Создать `server/middleware/requireAuth.ts` — чтение cookie `token`, вызов `readToken` из `token.ts` в `try/catch`, 401 при ошибке, заполнение `req.user`.
+- [x] Создать `currentUser(req)` в том же файле `middleware/requireAuth.ts` — бросает ошибку, если `req.user` отсутствует.
 - [ ] Добавить `requireAuth` в `cards.routes.ts` на `POST /cards`, `PATCH /cards/:id`, `DELETE /cards/:id` перед валидацией и контроллером.
 - [ ] `GET /cards` оставить без `requireAuth`.
 - [ ] Изменить сервис `cards.service.ts`: функция `create` принимает параметр `ownerId`.
