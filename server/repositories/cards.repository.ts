@@ -52,3 +52,18 @@ export async function setDone(id: number, isDone: boolean): Promise<Card | null>
 
   return result.rows.length === 1 ? toCard(result.rows[0]) : null;
 }
+
+export async function findById(id: number): Promise<(Card & { ownerId: number }) | null> {
+  const result = await pool.query(
+    "SELECT id, title, is_done, is_urgent, owner_id FROM cards WHERE id = $1",
+    [id],
+  );
+
+  if (result.rows.length === 0) {
+    return null;
+  }
+
+  const row = result.rows[0];
+
+  return { ...toCard(row), ownerId: row.owner_id };
+}
