@@ -9,11 +9,11 @@
 - [x] Изменить контроллер `cards.controller.ts`: подставлять `req.user.id` как `ownerId` в `create`.
 - [x] Удалить константу `CURRENT_USER_ID` из проекта.
 - [x] Убедиться, что тело `POST /cards` не читает поля автора (`ownerId`, `authorId`, `userId`) — они игнорируются.
-- [ ] Добавить в репозиторий `findById(id)` и `deleteById(id)`.
-- [ ] Добавить в сервис функцию `remove(id, userId, role)` с возвращаемым типом `RemoveResult = "ok" | "not-found" | "forbidden"`.
-- [ ] Реализовать порядок в `remove`: сначала `findById` → `"not-found"`, затем проверка `isOwner` / `isModerator` → `"forbidden"`, иначе `deleteById` + `"ok"`.
-- [ ] Изменить контроллер `remove`: `"ok"` → 204, `"not-found"` → 404, `"forbidden"` → 403.
-- [ ] Добавить `requireAuth` на `DELETE /cards/:id` в роутах.
+- [x] Добавить в репозиторий `findById(id)` и `deleteById(id)`.
+- [x] Добавить в сервис функцию `remove(id, userId, role)` с возвращаемым типом `RemoveResult = "ok" | "not-found" | "forbidden"`.
+- [x] Реализовать порядок в `remove`: сначала `findById` → `"not-found"`, затем проверка `isOwner` / `isModerator` → `"forbidden"`, иначе `deleteById` + `"ok"`.
+- [x] Изменить контроллер `remove`: `"ok"` → 204, `"not-found"` → 404, `"forbidden"` → 403.
+- [x] Добавить `requireAuth` на `DELETE /cards/:id` в роутах.
 - [ ] Проверить, что модератор (`role === "moderator"`) может удалять чужие карточки.
 - [ ] Проверить, что несуществующая карточка отдаёт 404 для любого пользователя, включая модератора.
 - [ ] Проверить, что негодный id (например `DELETE /cards/abc`) отдаёт 400.

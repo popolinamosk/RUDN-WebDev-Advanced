@@ -31,14 +31,20 @@ export async function deleteCard(req: Request, res: Response) {
     return;
   }
 
-  const isDeleted = await cardsService.remove(id);
+  const user = currentUser(req);
+  const result = await cardsService.remove(id, user.id, user.role);
 
-  if (!isDeleted) {
-    res.status(404).json({ error: "Карточка не найдена" });
-    return;
+  switch (result) {
+    case "ok":
+      res.status(204).end();
+      return;
+    case "not-found":
+      res.status(404).json({ error: "Карточка не найдена" });
+      return;
+    case "forbidden":
+      res.status(403).json({ error: "Нельзя удалить чужую карточку" });
+      return;
   }
-
-  res.status(204).end();
 }
 
 export async function patchCardDone(req: Request, res: Response) {

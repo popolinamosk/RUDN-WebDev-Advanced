@@ -8,7 +8,7 @@ const router = Router();
 
 router.get("/", getCards);
 router.post("/", requireAuth, validateNewCard, createCard);
-router.delete("/:id", deleteCard);
+router.delete("/:id", requireAuth, deleteCard);
 router.patch("/:id", requireAuth, validateCardDone, patchCardDone);
 
 export default router;
