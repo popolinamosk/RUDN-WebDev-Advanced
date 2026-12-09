@@ -3,12 +3,12 @@
 - [x] Создать `server/types/express.d.ts` с `import type { Role } from "./user.ts"` и `declare global { namespace Express { interface Request { user?: { id: number; role: Role } } } }`.
 - [x] Создать `server/middleware/requireAuth.ts` — чтение cookie `token`, вызов `readToken` из `token.ts` в `try/catch`, 401 при ошибке, заполнение `req.user`.
 - [x] Создать `currentUser(req)` в том же файле `middleware/requireAuth.ts` — бросает ошибку, если `req.user` отсутствует.
-- [ ] Добавить `requireAuth` в `cards.routes.ts` на `POST /cards`, `PATCH /cards/:id`, `DELETE /cards/:id` перед валидацией и контроллером.
-- [ ] `GET /cards` оставить без `requireAuth`.
-- [ ] Изменить сервис `cards.service.ts`: функция `create` принимает параметр `ownerId`.
-- [ ] Изменить контроллер `cards.controller.ts`: подставлять `req.user.id` как `ownerId` в `create`.
-- [ ] Удалить константу `CURRENT_USER_ID` из проекта.
-- [ ] Убедиться, что тело `POST /cards` не читает поля автора (`ownerId`, `authorId`, `userId`) — они игнорируются.
+- [x] Добавить `requireAuth` в `cards.routes.ts` на `POST /cards`, `PATCH /cards/:id`, `DELETE /cards/:id` перед валидацией и контроллером.
+- [x] `GET /cards` оставить без `requireAuth`.
+- [x] Изменить сервис `cards.service.ts`: функция `create` принимает параметр `ownerId`.
+- [x] Изменить контроллер `cards.controller.ts`: подставлять `req.user.id` как `ownerId` в `create`.
+- [x] Удалить константу `CURRENT_USER_ID` из проекта.
+- [x] Убедиться, что тело `POST /cards` не читает поля автора (`ownerId`, `authorId`, `userId`) — они игнорируются.
 - [ ] Добавить в репозиторий `findById(id)` и `deleteById(id)`.
 - [ ] Добавить в сервис функцию `remove(id, userId, role)` с возвращаемым типом `RemoveResult = "ok" | "not-found" | "forbidden"`.
 - [ ] Реализовать порядок в `remove`: сначала `findById` → `"not-found"`, затем проверка `isOwner` / `isModerator` → `"forbidden"`, иначе `deleteById` + `"ok"`.

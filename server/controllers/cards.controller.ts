@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import * as cardsService from "../services/cards.service.ts";
+import { currentUser } from "../middleware/requireAuth.ts";
 
 function parseId(value: string): number | null {
   const id = Number(value);
@@ -17,7 +18,8 @@ export async function getCards(req: Request, res: Response) {
 }
 
 export async function createCard(req: Request, res: Response) {
-  const card = await cardsService.create(req.body.title.trim());
+  const user = currentUser(req);
+  const card = await cardsService.create(req.body.title.trim(), user.id);
   res.status(201).json(card);
 }
 
