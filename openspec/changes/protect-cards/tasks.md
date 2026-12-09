@@ -1,0 +1,24 @@
+# Tasks: protect-cards
+
+- [ ] Создать `server/types/express.d.ts` с `import type { Role } from "./user.ts"` и `declare global { namespace Express { interface Request { user?: { id: number; role: Role } } } }`.
+- [ ] Создать `server/middleware/requireAuth.ts` — чтение cookie `token`, вызов `readToken` из `token.ts` в `try/catch`, 401 при ошибке, заполнение `req.user`.
+- [ ] Создать `currentUser(req)` в том же файле `middleware/requireAuth.ts` — бросает ошибку, если `req.user` отсутствует.
+- [ ] Добавить `requireAuth` в `cards.routes.ts` на `POST /cards`, `PATCH /cards/:id`, `DELETE /cards/:id` перед валидацией и контроллером.
+- [ ] `GET /cards` оставить без `requireAuth`.
+- [ ] Изменить сервис `cards.service.ts`: функция `create` принимает параметр `ownerId`.
+- [ ] Изменить контроллер `cards.controller.ts`: подставлять `req.user.id` как `ownerId` в `create`.
+- [ ] Удалить константу `CURRENT_USER_ID` из проекта.
+- [ ] Убедиться, что тело `POST /cards` не читает поля автора (`ownerId`, `authorId`, `userId`) — они игнорируются.
+- [ ] Добавить в репозиторий `findById(id)` и `deleteById(id)`.
+- [ ] Добавить в сервис функцию `remove(id, userId, role)` с возвращаемым типом `RemoveResult = "ok" | "not-found" | "forbidden"`.
+- [ ] Реализовать порядок в `remove`: сначала `findById` → `"not-found"`, затем проверка `isOwner` / `isModerator` → `"forbidden"`, иначе `deleteById` + `"ok"`.
+- [ ] Изменить контроллер `remove`: `"ok"` → 204, `"not-found"` → 404, `"forbidden"` → 403.
+- [ ] Добавить `requireAuth` на `DELETE /cards/:id` в роутах.
+- [ ] Проверить, что модератор (`role === "moderator"`) может удалять чужие карточки.
+- [ ] Проверить, что несуществующая карточка отдаёт 404 для любого пользователя, включая модератора.
+- [ ] Проверить, что негодный id (например `DELETE /cards/abc`) отдаёт 400.
+- [ ] Протестировать curl: `POST /cards` без токена → 401, с токеном → 201.
+- [ ] Протестировать curl: `DELETE /cards/:id` владельца → 204, чужой → 403, модератора → 204, несуществующей → 404.
+- [ ] Протестировать curl: `PATCH /cards/:id` без токена → 401, с токеном → 200.
+- [ ] Протестировать curl: `GET /cards` без токена → 200, с токеном → 200.
+- [ ] Проверить через консоль, что `CURRENT_USER_ID` больше не встречается в коде.

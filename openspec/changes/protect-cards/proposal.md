@@ -29,7 +29,7 @@
 
 - **Сервер**
   - Файл `server/middleware/requireAuth.ts` — чтение cookie `token`, валидация JWT (подпись и срок действия), 401 при отсутствии, невалидности или истечении токена. Заполняет `req.user = { id: Number(payload.sub), role: payload.role }`.
-  - Файл типов `server/types/user.ts` — `declare global` с `namespace Express` и необязательным полем `user?: { id: number; role: string }`.
+  - Файл типов `server/types/express.d.ts` — `declare global` с `namespace Express` и необязательным полем `user?: { id: number; role: Role }`.
   - `server/routes/cards.routes.ts` — requireAuth на POST, DELETE, PATCH, перед валидацией и контроллером.
   - `server/controllers/cards.controller.ts` — чтение `req.user.id` и `req.user.role`, проверка владельца при удалении, перевод ответа сервиса в статус-коды.
   - `server/services/cards.service.ts` — `create(title, ownerId)` вместо `create(title)`, `remove(id, userId, role)` с проверкой владельца. Константа `CURRENT_USER_ID` удаляется.
